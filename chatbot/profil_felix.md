@@ -64,6 +64,16 @@ Les données utilisées provenaient de données locales de l'IAC.
 Felix a également évoqué des comparaisons avec des modèles de prévision proposés par
 The Forecasting Company et Google.
 
+### Publication IEEE WalkAID
+
+Félix est auteur d'une publication IEEE intitulée "WalkAID: A Wearable IoT System for Gait-Based User Identification Using Machine Learning".
+
+Le travail présente un système IoT portable utilisant un Arduino Nano 33 BLE Sense, son IMU intégré, Bluetooth Low Energy, sept participants, dix essais par participant, des modèles de machine learning et une application Android.
+
+La publication indique une précision d'identification supérieure à 95 % au niveau des enregistrements sur les données collectées. Cette métrique est limitée au dataset décrit dans l'article et ne doit pas être présentée comme une précision universelle.
+
+Lien officiel : https://ieeexplore.ieee.org/document/11760654
+
 ### Livrables déclarés
 
 - code sur GitHub ;
@@ -115,6 +125,16 @@ Il métrise: SQL, Docker, Kubernetes, CI/CD, MLOps et services cloud .
 
 
 ## Projets personnels
+
+### WalkAID
+
+Félix est auteur d'une publication IEEE intitulée « WalkAID: A Wearable IoT System for Gait-Based User Identification Using Machine Learning ».
+
+Le projet utilise un Arduino Nano 33 BLE Sense, son capteur IMU intégré, Bluetooth Low Energy, la segmentation temporelle par fenêtres glissantes, plusieurs modèles de machine learning et une application Android.
+
+La publication rapporte une précision d'identification supérieure à 95 % au niveau des enregistrements sur les données collectées auprès de sept participants. Cette précision ne doit pas être extrapolée hors du protocole décrit.
+
+Lien officiel : https://ieeexplore.ieee.org/document/11760654
 
 ### Assistant pour Spotify
 

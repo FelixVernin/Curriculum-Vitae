@@ -30,6 +30,16 @@ export type Language = {
   level: string
 }
 
+export type Publication = {
+  title: string
+  publisher: string
+  url: string
+  dateLabel: string
+  abstractFr: string
+  abstractEn: string
+  abstract: string
+}
+
 export type SiteData = {
   name: string
   position: string
@@ -42,6 +52,7 @@ export type SiteData = {
   skills?: Skills[]
   languages?: Language[]
   interests?: string[]
+  publication?: Publication
   projects: Project[]
   experiences?: Experience[]
 }
@@ -85,7 +96,22 @@ const site: SiteData = {
     { name: 'Spanish', level: 'Notions' }
   ],
   interests: ['Programming and personal projects', 'Sports'],
+  publication: {
+    title: 'WalkAID: A Wearable IoT System for Gait-Based User Identification Using Machine Learning',
+    publisher: 'IEEE',
+    url: 'https://ieeexplore.ieee.org/document/11760654',
+    dateLabel: 'Publié dans IEEE',
+    abstractFr: 'Un système IoT portable utilisant des capteurs IMU et le machine learning pour identifier un utilisateur à partir de sa marche. Plus de 95 % de précision au niveau des enregistrements sur les données collectées.',
+    abstractEn: 'A wearable IoT system using IMU motion sensors and machine learning to identify a person from their walking pattern. Recording-level identification accuracy exceeds 95% on the collected dataset.',
+    abstract: 'This paper presents WalkAID, an intelligent IoT-based system for gait-based user identification using wearable motion sensors. The proposed system is built on an Arduino Nano 33 BLE Sense hardware platform equipped with an onboard Inertial Measurement Unit (IMU) to systematically capture arm-swing dynamics during walking. Motion data collected from seven participants, each performing ten walking trials, are transmitted via Bluetooth Low Energy (BLE) to a remote server for preprocessing, feature extraction, and supervised machine learning. Several models, including conventional feature-based classifiers, recurrent neural networks (RNNs), and multilayer perceptron (MLP) architectures, are comparatively evaluated for user identification. To capture temporal characteristics from limited sensor data, a sliding-window segmentation strategy is employed, enabling improved extraction of local motion patterns. In addition, we developed an interactive visualization interface to support offline gait data exploration, along with a mobile Android application for real-time identification result visualization within the IoT framework. Despite the limited number of participants, experimental results demonstrate a recording-level identification accuracy exceeding 95% on the collected dataset, highlighting the effectiveness of the proposed learning models and temporal segmentation approach. These results indicate the potential of WalkAID as a compact, low-cost, and extensible solution for personalized user identification in IoT-enabled applications.'
+  },
   projects: [
+    {
+      title: 'WalkAID — gait-based IoT identification',
+      description: 'Publication IEEE portant sur l’identification d’utilisateurs à partir des données IMU d’un dispositif portable et de modèles de machine learning.',
+      kind: 'AI',
+      tags: ['IEEE', 'IoT', 'Gait recognition']
+    },
     {
       title: 'vAIpor (IAC internship)',
       description: 'Machine learning work for PWV prediction and dashboarding at the Instituto de Astrofísica de Canarias.',

@@ -29,9 +29,25 @@ import site from '../data/site'
       </div>
       <div class="hero-foot">
         <div class="metric"><strong>02</strong><span>expériences terrain</span></div>
-        <div class="metric"><strong>04</strong><span>projets publics</span></div>
+        <div class="metric"><strong>05</strong><span>projets publics</span></div>
         <div class="metric"><strong>810</strong><span>score TOEIC</span></div>
-        <div class="metric"><strong>06</strong><span>familles de modèles testées</span></div>
+        <div class="metric"><strong>95 %+</strong><span>précision WalkAID</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="publication-section" aria-labelledby="publication-title">
+    <div class="inner">
+      <div class="publication-card">
+        <div class="publication-mark"><span>01</span><strong>IEEE</strong></div>
+        <div class="publication-content">
+          <p class="eyebrow">Publication scientifique / nouvelle</p>
+          <h2 id="publication-title">{site.publication?.title}</h2>
+          <p>{site.publication?.abstractFr}</p>
+          <details class="publication-abstract"><summary>Lire l’abstract complet</summary><p>{site.publication?.abstract}</p></details>
+          <a class="publication-link" href={site.publication?.url} target="_blank" rel="noopener">Lire la publication IEEE</a>
+        </div>
+        <div class="publication-stat"><strong>&gt;95 %</strong><span>identification au niveau des enregistrements</span></div>
       </div>
     </div>
   </section>
