@@ -17,12 +17,13 @@ const copy = isEnglish
       note: 'AI assistant: answers may contain errors. Messages are sent to Cloudflare to generate a response. Do not share sensitive information.',
       alternative: 'Prefer a direct conversation?',
       suggestions: ['What did he build during his IAC internship?', 'Which technologies does he use?', 'What are his personal projects?', 'What kind of role is he looking for?'],
-      error: 'The assistant is temporarily unavailable. Please try again later.'
+      error: 'The assistant is temporarily unavailable. Please try again later.',
+      rateLimit: 'Too many questions in a short time. Wait a minute, then send your question again.'
     }
   : {
       button: 'Poser une question',
       title: 'Assistant portfolio (Lite)',
-      intro: 'Bonjour ! Je suis l’assistant IA du portfolio de Félix. Je suis un dérivé du modèle llama 3.3 (gratuit). Vous pouvez me poser des questions sur son stage, ses compétences ou ses projets.',
+      intro: 'Bonjour ! Je suis l’assistant IA du portfolio de Félix. Vous pouvez me poser des questions sur son stage, ses compétences ou ses projets.',
       unavailable: 'Assistant bientôt disponible',
       unavailableDetail: 'Le service n’est pas encore configuré sur ce déploiement.',
       clear: 'Effacer',
@@ -32,11 +33,12 @@ const copy = isEnglish
       loading: 'Réflexion…',
       note: 'Assistant IA : ses réponses peuvent contenir des erreurs. Les messages sont transmis à Cloudflare pour générer une réponse. Évitez de partager des informations sensibles.',
       alternative: 'Vous préférez échanger directement ?',
-      suggestions: [],
-      error: 'L’assistant est temporairement indisponible. Réessayez plus tard.'
+      suggestions: ['Qu’a-t-il réalisé pendant son stage à l’IAC ?', 'Quelles technologies utilise-t-il ?', 'Quels sont ses projets personnels ?', 'Quel type de poste recherche-t-il ?'],
+      error: 'L’assistant est temporairement indisponible. Réessayez plus tard.',
+      rateLimit: 'Trop de questions en peu de temps. Attendez une minute, puis renvoyez votre question.'
     }
 ---
-<div class="chatbot" data-chatbot data-api-url={import.meta.env.PUBLIC_CHATBOT_API_URL || ''} data-locale={isEnglish ? 'en' : 'fr'} data-error-message={copy.error}>
+<div class="chatbot" data-chatbot data-api-url={import.meta.env.PUBLIC_CHATBOT_API_URL || ''} data-locale={isEnglish ? 'en' : 'fr'} data-error-message={copy.error} data-rate-limit-message={copy.rateLimit}>
   <button class="chatbot-launcher" type="button" data-chatbot-open aria-expanded="false" aria-controls="chatbot-panel">
     <span class="chatbot-dot" aria-hidden="true"></span>{copy.button}
   </button>
@@ -81,6 +83,7 @@ const copy = isEnglish
     const initialMessage = messages.querySelector('.chatbot-message')!.cloneNode(true)
     let history: Array<{ role: 'user' | 'assistant'; content: string }> = []
     let busy = false
+    let conversation = 0
     let lastFocus: HTMLElement = launcher
 
     const setUnavailable = () => {
@@ -104,14 +107,34 @@ const copy = isEnglish
       lastFocus.focus()
     }
 
+    // Rend les URL et les e-mails cliquables sans jamais interpréter de HTML.
+    const appendText = (target: HTMLElement, content: string) => {
+      for (const part of content.split(/(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)»]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/)) {
+        const isUrl = /^https?:\/\//.test(part)
+        if (!isUrl && !/^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/.test(part)) {
+          target.append(part)
+          continue
+        }
+        const link = document.createElement('a')
+        link.href = isUrl ? part : `mailto:${part}`
+        link.textContent = part
+        if (isUrl) {
+          link.target = '_blank'
+          link.rel = 'noopener'
+        }
+        target.append(link)
+      }
+    }
+
     const addMessage = (role: 'user' | 'assistant', content: string) => {
       const message = document.createElement('div')
       message.className = `chatbot-message ${role}`
       const paragraph = document.createElement('p')
-      paragraph.textContent = content
+      appendText(paragraph, content)
       message.append(paragraph)
       messages.append(message)
       messages.scrollTop = messages.scrollHeight
+      return message
     }
 
     const setBusy = (value: boolean) => {
@@ -122,8 +145,11 @@ const copy = isEnglish
     }
 
     const resetConversation = () => {
+      conversation += 1
       history = []
-      messages.replaceChildren(initialMessage.cloneNode(true))
+      setBusy(false)
+      suggestions.hidden = false
+      messages.replaceChildren(initialMessage.cloneNode(true), unavailable)
       setUnavailable()
       input.focus()
     }
@@ -137,8 +163,14 @@ const copy = isEnglish
     root.querySelectorAll<HTMLButtonElement>('[data-chatbot-suggestion]').forEach((button) => {
       button.addEventListener('click', () => {
         input.value = button.textContent || ''
-        input.focus()
+        form.requestSubmit()
       })
+    })
+
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return
+      event.preventDefault()
+      form.requestSubmit()
     })
 
     form.addEventListener('submit', async (event) => {
@@ -149,23 +181,36 @@ const copy = isEnglish
       input.value = ''
       suggestions.hidden = true
       setBusy(true)
+      const current = conversation
+      const pending = addMessage('assistant', locale === 'en' ? 'Thinking…' : 'Réflexion…')
       try {
         const response = await fetch(`${apiUrl.replace(/\/$/, '')}/chat`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message, history })
+          body: JSON.stringify({ message, history }),
+          signal: AbortSignal.timeout(35_000)
         })
+        if (response.status === 429) throw new Error('rate limit')
         const data = await response.json() as { answer?: string }
         if (!response.ok || typeof data.answer !== 'string') throw new Error('chat request failed')
+        if (current !== conversation) return
+        pending.remove()
         addMessage('assistant', data.answer)
-        history.push({ role: 'user', content: message }, { role: 'assistant', content: data.answer })
+        // Le Worker refuse un message d'historique de plus de 1500 caractères.
+        history.push({ role: 'user', content: message }, { role: 'assistant', content: data.answer.slice(0, 1500) })
         while (history.length > 6) history.shift()
         if (history[0]?.role === 'assistant') history.shift()
-      } catch {
-        addMessage('assistant', errorMessage)
+      } catch (error) {
+        if (current !== conversation) return
+        pending.remove()
+        const limited = error instanceof Error && error.message === 'rate limit'
+        addMessage('assistant', limited ? root.dataset.rateLimitMessage || errorMessage : errorMessage)
+        input.value = message
       } finally {
-        setBusy(false)
-        input.focus()
+        if (current === conversation) {
+          setBusy(false)
+          input.focus()
+        }
       }
     })
 

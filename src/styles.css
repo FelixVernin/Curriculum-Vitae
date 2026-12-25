@@ -303,6 +303,7 @@ a { color: inherit; }
 .chatbot-messages { display: grid; gap: .65rem; min-height: 130px; max-height: 280px; overflow-y: auto; padding: 1rem; }
 .chatbot-message { max-width: 88%; padding: .65rem .75rem; border: 1px solid var(--line); background: #f0ede4; }
 .chatbot-message p { margin: 0; color: #44443e; font-size: .82rem; white-space: pre-wrap; }
+.chatbot-message a { color: var(--blue); overflow-wrap: anywhere; }
 .chatbot-message.user { justify-self: end; border-color: var(--blue); background: #e9edff; }
 .chatbot-message.user p { color: #1b2b80; }
 .chatbot-unavailable { display: grid; gap: .25rem; padding: .7rem; border-left: 3px solid var(--coral); background: #f5e8de; color: #614437; font-size: .75rem; }

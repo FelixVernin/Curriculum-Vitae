@@ -6,6 +6,7 @@
     "generate-profile": "node scripts/generate-profile.mjs",
     "dev": "npm run generate-profile && wrangler dev",
     "test": "npm run generate-profile && vitest run",
+    "eval": "node scripts/eval.mjs",
     "deploy": "npm run generate-profile && wrangler deploy"
   },
   "devDependencies": {
