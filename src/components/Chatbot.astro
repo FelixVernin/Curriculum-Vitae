@@ -4,7 +4,7 @@ import site from '../data/site'
 const isEnglish = Astro.url.pathname.startsWith('/en')
 const copy = isEnglish
   ? {
-      button: 'ChatBot to answer your questions',
+      button: 'Ask a question',
       title: 'Portfolio assistant',
       intro: 'Hello! I am the AI assistant for Felix’s portfolio. Ask me about his internship, skills or projects.',
       unavailable: 'Assistant coming soon',
@@ -20,7 +20,7 @@ const copy = isEnglish
       error: 'The assistant is temporarily unavailable. Please try again later.'
     }
   : {
-      button: 'ChatBot pour répondre à vos questions',
+      button: 'Poser une question',
       title: 'Assistant portfolio (Lite)',
       intro: 'Bonjour ! Je suis l’assistant IA du portfolio de Félix. Je suis un dérivé du modèle llama 3.3 (gratuit). Vous pouvez me poser des questions sur son stage, ses compétences ou ses projets.',
       unavailable: 'Assistant bientôt disponible',
@@ -37,10 +37,10 @@ const copy = isEnglish
     }
 ---
 <div class="chatbot" data-chatbot data-api-url={import.meta.env.PUBLIC_CHATBOT_API_URL || ''} data-locale={isEnglish ? 'en' : 'fr'} data-error-message={copy.error}>
-  <button class="chatbot-launcher" type="button" data-chatbot-open aria-expanded="true" aria-controls="chatbot-panel">
+  <button class="chatbot-launcher" type="button" data-chatbot-open aria-expanded="false" aria-controls="chatbot-panel">
     <span class="chatbot-dot" aria-hidden="true"></span>{copy.button}
   </button>
-  <section class="chatbot-panel" id="chatbot-panel" data-chatbot-panel aria-labelledby="chatbot-title">
+  <section class="chatbot-panel" id="chatbot-panel" data-chatbot-panel aria-labelledby="chatbot-title" hidden>
     <div class="chatbot-head">
       <div><p class="chatbot-kicker">RECRUITER_MODE / AI</p><h2 id="chatbot-title">{copy.title}</h2></div>
       <div class="chatbot-head-actions"><button class="chatbot-clear" type="button" data-chatbot-clear>{copy.clear}</button><button class="chatbot-close" type="button" data-chatbot-close aria-label={copy.close}>×</button></div>
