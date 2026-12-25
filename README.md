@@ -8,7 +8,7 @@ Key points
 - Framework: Astro (static), TypeScript.
 - Output folder: `dist` (ready for Cloudflare Pages).
 - Content source: `src/data/site.ts` (centralized, typed content for FR/EN).
-- CV PDF: `public/CV_Felix_Vernin_EN.pdf` (source of truth for dates and wording).
+- CV PDF: `public/CV_Felix_Vernin_FR.pdf` (source of truth for dates and wording).
 - Chatbot recruteur: Worker séparé dans `chatbot/`, basé sur Workers AI.
 
 Quick start (development)

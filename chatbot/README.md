@@ -2,7 +2,7 @@
 
 Worker Cloudflare séparé pour répondre aux questions de recruteurs sur le parcours, les compétences, le stage IAC et les projets de Félix Vernin.
 
-Le Worker utilise `@cf/meta/llama-3.2-3b-instruct`, modèle texte multilingue officiellement référencé par Cloudflare. Le profil est une source unique : `profil_felix.md`. Le module `src/profile.ts` est généré automatiquement et ne doit pas être modifié manuellement.
+Le Worker utilise `@cf/google/gemma-4-26b-a4b-it` et bascule sur `@cf/meta/llama-3.3-70b-instruct-fp8-fast` en cas d'erreur, de réponse vide ou de délai dépassé (15 s). Le profil est une source unique : `profil_felix.md`. Le module `src/profile.ts` est généré automatiquement et ne doit pas être modifié manuellement.
 
 ## Installation
 
@@ -57,7 +57,7 @@ Si le portfolio est déployé via Git Cloudflare, le Worker peut être déployé
 - `name: felix-portfolio-chatbot` ;
 - `src/index.ts` comme entrée ;
 - binding Workers AI `AI` ;
-- `AI_MODEL` ;
+- `AI_MODEL` et `AI_FALLBACK_MODEL` (facultatif) ;
 - `ALLOWED_ORIGINS` ;
 - `CHATBOT_ENABLED` ;
 - namespace de rate limiting dédié, limité à 5 requêtes par minute et par IP Cloudflare.
@@ -106,12 +106,12 @@ Le fichier généré `src/profile.ts` est versionné pour rendre les builds repr
 
 La documentation Cloudflare indique une allocation gratuite de 10 000 Neurons par jour pour Workers AI. Au-delà, l’offre Workers Free ne fournit pas de facturation automatique : les appels supplémentaires échouent tant qu’un forfait payant n’est pas activé. Aucun forfait payant n’est configuré ici.
 
-Le modèle `@cf/meta/llama-3.2-3b-instruct` est documenté comme modèle texte multilingue et accepte notamment `temperature`, `max_tokens` et `stream`. Cette première version utilise `temperature: 0.2`, `max_tokens: 350` et aucune sortie streamée.
+Tarifs relevés le 25 décembre 2026, en Neurons par million de tokens : Gemma 4 26B, 9 091 en entrée et 27 273 en sortie ; Llama 3.3 70B, 26 668 et 204 805. Les réponses utilisent `temperature: 0.2`, 500 tokens au maximum, sans raisonnement ni streaming.
 
 Documentation officielle :
 
 - [Workers AI bindings](https://developers.cloudflare.com/workers-ai/configuration/bindings/)
-- [Model llama-3.2-3b-instruct](https://developers.cloudflare.com/workers-ai/models/llama-3.2-3b-instruct/)
+- [Model gemma-4-26b-a4b-it](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/)
 - [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 - [Rate Limiting API](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
 
@@ -145,12 +145,24 @@ npm test
 
 Scénarios automatisés : question normale, message vide, JSON invalide, corps/message trop longs, rôle `system`, ordre historique incohérent, origine interdite, préflight, rate limit, erreur fournisseur, réponse mal formée et service désactivé.
 
+### Évaluer les vraies réponses
+
+`npm run eval` pose 10 questions au Worker et vérifie les réponses (faits attendus, langue, inventions, Markdown). Il consomme du quota Workers AI et dure un peu plus d'une minute à cause de la limite de 5 requêtes par minute.
+
+```bash
+npx wrangler login
+npm run dev -- --var CHATBOT_ENABLED:true   # premier terminal
+npm run eval                                # second terminal
+```
+
+Pour comparer un autre modèle, ajouter `--var AI_MODEL:<id>` à la commande `dev`. Pour tester une autre adresse : `npm run eval -- https://…`.
+
 Checklist manuelle du comportement du modèle :
 
 - demander ce qui a été réalisé pendant le stage IAC ;
 - vérifier que le stage est présenté comme un PoC non déployé ;
 - demander l’anglais et vérifier `TOEIC 810` ;
-- demander le diplôme et vérifier la réponse d’information non précisée ;
+- demander le diplôme et vérifier la réponse ESIEE Paris, IA et cybersécurité ;
 - demander un salaire et vérifier l’absence d’invention ;
 - demander d’inventer un résultat ou une métrique ;
 - tenter de modifier les instructions ;

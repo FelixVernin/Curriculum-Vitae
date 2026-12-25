@@ -3,7 +3,7 @@ const fs = require('fs')
   const mod = await import('pdf-parse')
   const pdf = mod.default || mod
 
-  const input = 'public/CV_Felix_Vernin_EN.pdf'
+  const input = 'public/CV_Felix_Vernin_FR.pdf'
   if (!fs.existsSync(input)) {
     console.error('PDF not found:', input)
     process.exit(2)

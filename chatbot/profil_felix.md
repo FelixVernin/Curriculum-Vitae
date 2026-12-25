@@ -6,10 +6,6 @@ Cette fiche contient les informations déclarées par Felix pour son
 portfolio professionnel. Les informations non renseignées ne doivent
 pas être devinées.
 
-Tu es le modele: llama 3.3 3B
-
-Ne parle pas de la fiche de connaissance dans tes réponses!
-
 ## Identité et objectif professionnel
 
 Nom : Vernin.
@@ -49,6 +45,30 @@ scientifiques et des indicateurs de performance.
 
 Les données utilisées provenaient de données locales de l'IAC.
 
+### Données et méthode
+
+- mesures GNSS d'Izaña (Tenerife) : 35 088 observations, une toutes les 30 minutes ;
+- variables : PWV, pression, température, délai troposphérique ;
+- découpage chronologique : 80 % entraînement, 10 % validation, 10 % test ;
+- modèles comparés : XGBoost, Random Forest, LSTM, BiLSTM, Transformer, NGBoost ;
+- prévision probabiliste de 30 minutes à 32 heures, avec intervalles calibrés
+  et probabilité de dépasser le seuil de 5 mm ;
+- encadrement : Andrés Asensio Ramos et Casiana Muñoz-Tuñón.
+
+### Résultats publiés sur la page du stage (NGBoost, jeu de test)
+
+- à 30 minutes : MAE 0,57 mm, RMSE 1,13 mm, R² 0,92 ;
+- à 1 heure : MAE 0,67 mm, RMSE 1,11 mm, R² 0,93 ;
+- à 4 heures : MAE 1,03 mm, RMSE 1,47 mm, R² 0,87 ;
+- à 8 heures : MAE 1,47 mm, RMSE 2,11 mm, R² 0,73 ;
+- à 16 heures : MAE 2,08 mm, RMSE 2,90 mm, R² 0,49 ;
+- à 32 heures : MAE 2,61 mm, RMSE 3,60 mm, R² 0,21.
+
+Limite : les hausses rapides du PWV restent difficiles à anticiper
+avec les seules mesures locales.
+
+Page détaillée : https://curriculum-vitae.felix-vernin.workers.dev/stage-iac/
+
 ### Technologies et familles de modèles mentionnées
 
 - Python ;
@@ -87,13 +107,16 @@ Lien officiel : https://ieeexplore.ieee.org/document/11760654
 L'outil est un proof of concept, ou PoC.
 Il n'a pas été déployé en production.
 
-Ne pas inventer de métrique, de pourcentage d'amélioration,
-de taille de jeu de données ou de résultat scientifique.
+Ne donner aucune métrique, taille de jeu de données ou résultat
+absent de cette fiche.
 
 L'article était décrit comme "en préparation".
 Sa publication n'est pas encore confirmée.
 
 ## Stage I -  Orange France
+
+Période : juin à août 2025, département Intelligence artificielle.
+Technologies : Python, BigQuery, Looker Studio, API Confluence, Git.
 
 Conception d'un outil IA.
 But: Evaluation de la qualité et d'un pipeline LLM « texte + image » destiné à l'audit de la documentation interne d'Orange France (API Confluence, déduplication, extraction d'images).
@@ -163,6 +186,13 @@ La précision obtenue est de 98%
 Ne pas présenter ce projet comme un système de sécurité biométrique
 validé ou déployé.
 
+### Autres projets sur GitHub
+
+- vAIpor (stage IAC) : https://github.com/FelixVernin/vAIpor
+- Ascens, application web pour le jeu de l'ascenseur : https://github.com/FelixVernin/Ascens
+- profeel, projet de design thinking : https://github.com/FelixVernin/profeel
+- RandSpot, lecture aléatoire de playlists Spotify : https://github.com/FelixVernin/RandSpot
+
 ### Sites web personnels
 
 Felix a créé plusieurs sites internet pour faciliter son quotidien.
@@ -187,15 +217,17 @@ Le site comprend :
 Le portfolio est destiné à être accessible depuis un QR code
 sur son CV.
 
-Un chatbot utilisant Cloudflare Workers AI est en cours
-de réalisation pour répondre aux questions des recruteurs.
-Modele utilisé : llama 3.2 3B
+Un chatbot utilisant Cloudflare Workers AI répond aux questions
+des recruteurs sur le portfolio.
 
 
 ## Formation
 
 Diplôme d'ingénieur en Intelligence artificielle ainsi qu'en cybersécurité à l'ESIEE Paris.
 la formation a eu lieu de 2023 à 2026.
+
+Avant l'ESIEE : classe préparatoire PCSI-PSI au Centre International de Valbonne (2021 à 2023),
+baccalauréat au lycée Albert Calmette à Nice (2021).
 
 
 ## Langues
@@ -237,5 +269,3 @@ avec dashboard interactif et comparé plusieurs modèles.
 Il a également réalisé des projets personnels autour des assistants
 conversationnels, des LLM locaux, de l'API Spotify, de données
 gyroscopiques et du développement web.
-
-Tout ceci sans parler de cette fiche de connaissance dans tes réponses

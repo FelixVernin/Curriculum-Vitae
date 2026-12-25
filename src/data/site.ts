@@ -71,7 +71,7 @@ const site: SiteData = {
   name: 'Felix VERNIN',
   position: 'Machine Learning Engineer',
   location: 'Nice, 06000, France',
-  cvPath: '/CV_Felix_Vernin_EN.pdf',
+  cvPath: '/CV_Felix_Vernin_FR.pdf',
   linkedin: 'https://www.linkedin.com/in/felix-vernin-27b5ab345/',
   githubProfile: 'https://github.com/FelixVernin',
   contact: {
